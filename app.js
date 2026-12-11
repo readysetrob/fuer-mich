@@ -1,7 +1,7 @@
 /* Für mich – App-Logik. Alle Daten bleiben in IndexedDB auf dem Gerät. */
 (() => {
 'use strict';
-const APP_VERSION = '1.0.2';
+const APP_VERSION = '1.0.3';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -11,7 +11,8 @@ const addDays = (k, n) => { const d = dparse(k); d.setDate(d.getDate() + n); ret
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const DAY = 86400000;
 
-const MOODS = [['Schwer', '#9C97C4'], ['Gedrückt', '#93B4D8'], ['Okay', '#B4D3A8'], ['Gut', '#F5C79A'], ['Strahlend', '#F2A0B4']];
+// Wert 1–5 bleibt gespeichert; Namen und Farben kommen von hier (Robs Skala vom 11.12.2026).
+const MOODS = [['Unwohl', '#9C97C4'], ['Bedrückt', '#F2A0B4'], ['Okay', '#93B4D8'], ['Gut', '#F5C79A'], ['Prima', '#B4D3A8']];
 const FEELINGS = ['ruhig', 'dankbar', 'fröhlich', 'verbunden', 'zufrieden', 'müde', 'gestresst', 'ängstlich', 'traurig', 'gereizt', 'reizüberflutet'];
 const FACTORS = ['Schlaf', 'Arbeit', 'Familie', 'Bewegung', 'Körper', 'Wetter'];
 const GOALS = [['calm', 'Beruhigen', 'Ein 4 · Aus 6'], ['sleep', 'Einschlafen', '4 · 7 · 8'], ['energy', 'Energie', '4 · 2 · 2']];
@@ -288,7 +289,7 @@ function home() {
     h += `<button class="card row" data-act="openMemory" style="text-align:left;border-radius:22px;padding:14px 16px;color:inherit">
       <svg width="54" height="54" viewBox="0 0 54 54" aria-hidden="true" style="flex:none"><g filter="url(#wcs)"><circle cx="27" cy="27" r="21" fill="${MOODS[mem.mood - 1][1]}" opacity="0.85"/><circle cx="22" cy="22" r="10" fill="#F5C79A" opacity="0.7"/></g></svg>
       <div style="flex:1"><div class="kicker">${mem.years === 1 ? 'Heute vor einem Jahr' : 'Heute vor ' + mem.years + ' Jahren'}</div>
-      <div class="fm" style="font-size:16px;line-height:1.35;margin-top:2px">Da ging es dir ${MOODS[mem.mood - 1][0].toLowerCase()}.${mem.thing ? ' „' + esc(mem.thing) + '“' : ''}</div></div></button>`;
+      <div class="fm" style="font-size:16px;line-height:1.35;margin-top:2px">Da hast du dich ${MOODS[mem.mood - 1][0].toLowerCase()} gefühlt.${mem.thing ? ' „' + esc(mem.thing) + '“' : ''}</div></div></button>`;
   }
   // Serie
   const st = streak(), a = activeSet();
@@ -594,7 +595,7 @@ function weekCard() {
       const days = [...new Set(ms.map((m) => m.date))], cnt = [0, 0, 0, 0, 0, 0];
       days.forEach((k) => cnt[dayMood(k)]++);
       const top = cnt.indexOf(Math.max(...cnt.slice(1)), 1);
-      parts.push(`Diese Woche ging es dir meistens <b>${MOODS[top - 1][0].toLowerCase()}</b>${cn()}.`);
+      parts.push(`Diese Woche hast du dich meistens <b>${MOODS[top - 1][0].toLowerCase()}</b> gefühlt${cn()}.`);
       let best = null;
       FACTORS.forEach((f) => {
         const w = ms.filter((m) => (m.fac || []).includes(f)), wo = ms.filter((m) => !(m.fac || []).includes(f));
@@ -640,7 +641,7 @@ function yearStats(y) {
   if (ms.length) {
     const cnt = [0, 0, 0, 0, 0, 0]; [...new Set(ms.map((m) => m.date))].forEach((k) => cnt[dayMood(k)]++);
     const top = cnt.indexOf(Math.max(...cnt.slice(1)), 1);
-    parts.push(`Am häufigsten ging es dir <b>${MOODS[top - 1][0].toLowerCase()}</b>.`);
+    parts.push(`Am häufigsten hast du dich <b>${MOODS[top - 1][0].toLowerCase()}</b> gefühlt.`);
     let best = null;
     FACTORS.forEach((f) => { const w = ms.filter((m) => (m.fac || []).includes(f)); if (w.length >= 5) { const a = w.reduce((s, m) => s + m.mood, 0) / w.length; if (!best || a > best.a) best = { f, a }; } });
     if (best) parts.push(`<b>${best.f}</b> hat dir am meisten gutgetan.`);
@@ -745,7 +746,7 @@ async function doImport() {
   await load(); S.ui.j = null; closeSheet(); toast('Backup wiederhergestellt'); go('home');
 }
 async function exportClaude() {
-  const L = ['# Für mich – meine Einträge', '', 'Hinweis an Claude: Das sind meine persönlichen Stimmungs- und Tagebucheinträge. Bitte hilf mir, sie liebevoll und ohne Diagnosen auszuwerten.', '', 'Vorschläge, was ich fragen könnte:', '- Was tut mir erkennbar gut?', '- Wie hat sich meine Stimmung über die Monate entwickelt?', '- Welche schönen Dinge tauchen immer wieder auf?', '', 'Stimmungsskala: 1 Schwer, 2 Gedrückt, 3 Okay, 4 Gut, 5 Strahlend.', '', '## Einträge', ''];
+  const L = ['# Für mich – meine Einträge', '', 'Hinweis an Claude: Das sind meine persönlichen Stimmungs- und Tagebucheinträge. Bitte hilf mir, sie liebevoll und ohne Diagnosen auszuwerten.', '', 'Vorschläge, was ich fragen könnte:', '- Was tut mir erkennbar gut?', '- Wie hat sich meine Stimmung über die Monate entwickelt?', '- Welche schönen Dinge tauchen immer wieder auf?', '', 'Stimmungsskala: 1 Unwohl, 2 Bedrückt, 3 Okay, 4 Gut, 5 Prima.', '', '## Einträge', ''];
   const dates = [...activeSet()].sort();
   dates.forEach((k) => {
     const d = dparse(k);
