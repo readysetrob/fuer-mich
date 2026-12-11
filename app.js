@@ -1,7 +1,7 @@
 /* Für mich – App-Logik. Alle Daten bleiben in IndexedDB auf dem Gerät. */
 (() => {
 'use strict';
-const APP_VERSION = '1.0';
+const APP_VERSION = '1.0.1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -696,6 +696,7 @@ function settings() {
     ${pin ? `<div class="row" id="biorow" ${S.bioAvail ? '' : 'hidden'}><div style="flex:1"><div style="font-weight:700;font-size:15px">Mit Fingerabdruck entsperren</div><div style="font-size:13px" class="sub">Die PIN bleibt als Ersatz.</div></div>
       <button class="switch" role="switch" aria-checked="${!!bio}" aria-label="Fingerabdruck" data-act="toggleBio"><span></span></button></div>
       <button class="link" style="align-self:flex-start" data-act="changePin">PIN ändern</button>` : ''}</div>
+  ${kv('msgKey') ? '' : `<div class="card row"><div style="flex:1"><div style="font-weight:700;font-size:15px">Einrichten</div><div style="font-size:13px" class="sub">Einmalig mit Passwort. Verschwindet danach.</div></div><button class="pill" data-act="openSetup" style="min-height:44px;font-weight:700">Öffnen</button></div>`}
   <div class="small" style="text-align:center;padding:4px 0 8px">Für mich · Version ${APP_VERSION} · mit Liebe von Robbi</div>`;
 }
 
@@ -933,6 +934,7 @@ document.addEventListener('click', async (e) => {
     case 'changePin': lockScreen('set1'); break;
     case 'toggleBio': if (kv('bio')) { await setKV('bio', null); render(); } else bioEnable(); break;
     case 'unlockMsgs': unlockMsgs(); break;
+    case 'openSetup': robbiSheet(); break;
       }
 });
 function addWord() {
@@ -970,12 +972,12 @@ async function start() {
   await syncMessages();
   await ensureDailyMessage();
   try { S.bioAvail = !!(window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch (e) { S.bioAvail = false; }
-  const p = new URLSearchParams(location.search), target = p.get('go'), wantRobbi = location.hash === '#einrichten';
+  const p = new URLSearchParams(location.search), target = p.get('go'), wantRobbi = /einrichten/i.test(location.hash + location.search);
   history.replaceState({ screen: 'home' }, '', location.pathname);
   if (['mood', 'breath', 'journal', 'cal'].includes(target)) { go(target); } else render();
   if (kv('pin')) lockScreen('unlock');
   if (wantRobbi) robbiSheet();
-  window.addEventListener('hashchange', () => { if (location.hash === '#einrichten') { history.replaceState(history.state, '', location.pathname); robbiSheet(); } });
+  window.addEventListener('hashchange', () => { if (/einrichten/i.test(location.hash)) { history.replaceState(history.state, '', location.pathname); robbiSheet(); } });
   setInterval(() => { const t = todOf(); if (t !== S.tod && S.screen !== 'breath') render(); }, 60000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
