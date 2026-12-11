@@ -1,0 +1,2561 @@
+{
+ "version": 1,
+ "hinweis": "Pro Tag eine Frage. 'tageszeit' und 'jahreszeit' sind optionale Filter.",
+ "fragen": [
+  {
+   "id": 1,
+   "text": "Was hat dich heute zum Lächeln gebracht, auch nur kurz?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 2,
+   "text": "Was war heute dein schönster Moment?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 3,
+   "text": "Welches Lied würde gerade gut zu dir passen?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 4,
+   "text": "Was hast du heute gegessen, das richtig gut war?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 5,
+   "text": "Worüber hast du heute mit {kind} gelacht?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 6,
+   "text": "Was war heute gemütlich?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 7,
+   "text": "Welche Kleinigkeit hat deinen Tag heute besser gemacht?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 8,
+   "text": "Was hat heute gut geduftet?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 9,
+   "text": "Was hast du heute Schönes gesehen?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 10,
+   "text": "Was hat dich heute überrascht, im Guten?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 11,
+   "text": "Welcher Moment heute war ganz leise und schön?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 12,
+   "text": "Was war heute dein Lieblingsgetränk?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 13,
+   "text": "Was hast du heute nur für dich gemacht?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 14,
+   "text": "Welches kleine Ding hat dich heute gefreut?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 15,
+   "text": "Was hat {kind} heute Lustiges gemacht oder gesagt?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 16,
+   "text": "Was hat heute einfach geklappt?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 17,
+   "text": "Was hast du heute gern angefasst: eine Decke, eine Tasse, ein Fell?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 18,
+   "text": "Welches Geräusch mochtest du heute?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 19,
+   "text": "Was hat dir heute Energie gegeben?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 20,
+   "text": "Welcher Moment heute dürfte gern noch mal passieren?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 21,
+   "text": "Was war heute süß an {kind}?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 22,
+   "text": "Welches Tier hat {kind} zuletzt begeistert?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 23,
+   "text": "Was hat dich heute an früher erinnert, auf schöne Weise?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 24,
+   "text": "Worauf hattest du heute richtig Lust?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 25,
+   "text": "Welcher Augenblick heute war wie eine kleine Pause?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 26,
+   "text": "Was war heute schöner als erwartet?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 27,
+   "text": "Welches Bild von heute möchtest du dir merken?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 28,
+   "text": "Was hast du heute zum ersten Mal bemerkt?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 29,
+   "text": "Was hat {kind} heute neugierig gemacht?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 30,
+   "text": "Welche Nachricht hat dich heute gefreut?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 31,
+   "text": "Was hat heute in der Sonne oder im Licht schön ausgesehen?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 32,
+   "text": "Welcher Geruch erinnert dich an etwas Schönes?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 33,
+   "text": "Welches Essen macht dich immer glücklich?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 34,
+   "text": "Welches Lied hörst du nie zu oft?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 35,
+   "text": "Welcher Film macht dir immer gute Laune?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 36,
+   "text": "Welches Buch hat dich mal richtig gepackt?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 37,
+   "text": "Was ist dein liebster Snack für gemütliche Abende?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 38,
+   "text": "Welche Farbe hat dir heute besonders gefallen?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 39,
+   "text": "Was war heute dein Lieblingsplatz?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 40,
+   "text": "Was habt ihr heute zu dritt Schönes gemacht?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 41,
+   "text": "Was war heute ein kleiner Glücksmoment?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 42,
+   "text": "Wann hast du heute die Zeit vergessen?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 43,
+   "text": "Welches Wort hast du heute gern gehört?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 44,
+   "text": "Was hat heute nach Zuhause gefühlt?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 45,
+   "text": "Welches Spiel hat {kind} heute am liebsten gespielt?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 46,
+   "text": "Welche Pflanze oder Blume ist dir heute aufgefallen?",
+   "kategorie": "freuden",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 47,
+   "text": "Was hat dich heute zum Staunen gebracht?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 48,
+   "text": "Welcher Moment war heute richtig entspannt?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 49,
+   "text": "Was hast du heute genossen, ohne schlechtes Gewissen?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 50,
+   "text": "Was war heute ein schöner Zufall?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 51,
+   "text": "Welches Kompliment hast du heute bekommen oder gemacht?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 52,
+   "text": "Wann hast du {kind} heute gekuschelt?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 53,
+   "text": "Welche Kleinigkeit hast du dir heute gegönnt?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 54,
+   "text": "Was hast du heute gern in der Hand gehalten?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 55,
+   "text": "Was hat dir heute geschmeckt wie früher?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 56,
+   "text": "Welcher Augenblick heute war wie aus einem Film?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 57,
+   "text": "Was hat heute deine Laune gehoben?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 58,
+   "text": "Welcher Gegenstand hat dir heute gute Dienste geleistet?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 59,
+   "text": "Was hat dich heute ruhig gemacht?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 60,
+   "text": "Was war heute einfach nett?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 61,
+   "text": "Welcher Moment heute hat sich leicht angefühlt?",
+   "kategorie": "freuden",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 62,
+   "text": "Wo in deinem Körper fühlst du dich gerade am wohlsten?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 63,
+   "text": "Was würde dir heute Abend guttun?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 64,
+   "text": "Wann warst du heute ganz bei dir?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 65,
+   "text": "Wie hast du heute geschlafen?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 66,
+   "text": "Was braucht dein Körper heute?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 67,
+   "text": "Wann hast du heute tief durchgeatmet?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 68,
+   "text": "Was hat sich heute in deinem Körper gut angefühlt?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 69,
+   "text": "Wie fühlen sich deine Schultern gerade an?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 70,
+   "text": "Wann hast du dich heute bewegt und es mochtest?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 71,
+   "text": "Was hilft dir, wenn du müde bist?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 72,
+   "text": "Was ist dein liebstes Ritual zum Runterkommen?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 73,
+   "text": "Wo kannst du am besten abschalten?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 74,
+   "text": "Was macht dir einen guten Morgen?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 75,
+   "text": "Was machst du heute, um es dir gemütlich zu machen?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 76,
+   "text": "Wann hast du heute eine kleine Pause gemacht?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 77,
+   "text": "Wie fühlt sich dein Bauch gerade an?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 78,
+   "text": "Welche Bewegung tut dir gerade gut: strecken, gehen, tanzen?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 79,
+   "text": "Wie viel Wasser hast du heute getrunken?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 80,
+   "text": "Was war heute erholsam?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 81,
+   "text": "Wie möchtest du heute einschlafen?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 82,
+   "text": "Was machst du heute nur langsam?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 83,
+   "text": "Wann hast du heute an der frischen Luft durchgeatmet?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 84,
+   "text": "Was macht dich ganz ruhig?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 85,
+   "text": "Was darf heute ruhig liegen bleiben?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 86,
+   "text": "Was tut deinen Händen gut?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 87,
+   "text": "Wie klingt gerade die Stille um dich herum?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 88,
+   "text": "Was würdest du an einem freien Tag als Erstes machen?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 89,
+   "text": "Welches Wetter magst du am liebsten?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 90,
+   "text": "Was war heute die gemütlichste Minute?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 91,
+   "text": "Was hilft dir, wenn dein Kopf zu voll ist?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 92,
+   "text": "Wann fühlst du dich am wachsten?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 93,
+   "text": "Was entspannt dein Gesicht gerade?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 94,
+   "text": "Welche Haltung ist gerade die bequemste?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 95,
+   "text": "Wie warm sind gerade deine Füße?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 96,
+   "text": "Was gönnst du deinem Körper heute?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 97,
+   "text": "Wo warst du heute gern?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 98,
+   "text": "Was ist dein liebster Ort zum Nichtstun?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 99,
+   "text": "Was hat dich heute geerdet?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 100,
+   "text": "Wann hast du heute einfach nur geschaut?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 101,
+   "text": "Wie schmeckt dein erster Kaffee oder Tee heute?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 102,
+   "text": "Was ist heute dein Tempo: langsam, mittel oder schnell?",
+   "kategorie": "koerper",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 103,
+   "text": "Was hast du heute gespürt, ohne es zu bewerten?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 104,
+   "text": "Was entspannt dich schneller als alles andere?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 105,
+   "text": "Was war heute leicht für deinen Körper?",
+   "kategorie": "koerper",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 106,
+   "text": "Welcher Duft beruhigt dich?",
+   "kategorie": "koerper",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 107,
+   "text": "Wer hat dir heute gutgetan?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 108,
+   "text": "Wem möchtest du gern mal wieder schreiben?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 109,
+   "text": "Welcher Satz von jemandem ist dir im Kopf geblieben?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 110,
+   "text": "Mit wem hast du heute gelacht?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 111,
+   "text": "Wem hast du heute eine Freude gemacht?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 112,
+   "text": "Wer hat dir heute geholfen, auch nur ein bisschen?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 113,
+   "text": "Mit wem würdest du gern mal einen ganzen Tag verbringen?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 114,
+   "text": "Was bringt {kind} immer zum Lachen?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 115,
+   "text": "Welche Freundin vermisst du gerade?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 116,
+   "text": "Was magst du an eurer kleinen Familie?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 117,
+   "text": "Wem würdest du heute gern Danke sagen?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 118,
+   "text": "Mit wem hast du heute ein gutes Gespräch geführt?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 119,
+   "text": "Wann hat {kind} dich heute angestrahlt?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 120,
+   "text": "Welche gemeinsame Erinnerung mit jemandem magst du besonders?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 121,
+   "text": "Wen würdest du gern mal überraschen?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 122,
+   "text": "Wer ist für dich ein Zuhause?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 123,
+   "text": "Was hast du heute von {kind} gelernt?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 124,
+   "text": "Wen hast du heute vermisst?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 125,
+   "text": "Mit wem fühlst du dich ganz du selbst?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 126,
+   "text": "Wer hat dir zuletzt etwas Liebes gesagt?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 127,
+   "text": "Wem hast du zuletzt zugehört?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 128,
+   "text": "Welcher Mensch hat dich in letzter Zeit beeindruckt?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 129,
+   "text": "Mit wem möchtest du bald etwas unternehmen?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 130,
+   "text": "Was war ein schöner Moment mit Robbi in letzter Zeit?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 131,
+   "text": "Was magst du an euch beiden?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 132,
+   "text": "Was möchtest du mit Robbi bald mal wieder machen?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 133,
+   "text": "Was möchtest du {kind} heute Abend noch sagen?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 134,
+   "text": "Welche Nachricht möchtest du heute verschicken?",
+   "kategorie": "menschen",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 135,
+   "text": "Wem tut es gut, von dir zu hören?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 136,
+   "text": "Wer war heute freundlich zu dir?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 137,
+   "text": "Welcher Mensch macht dein Leben leichter?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 138,
+   "text": "Was schätzt du an einer Freundin besonders?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 139,
+   "text": "Mit wem würdest du gern mal verreisen?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 140,
+   "text": "Wer hat dich heute an etwas Schönes erinnert?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 141,
+   "text": "Wem würdest du gern mal einen Brief schreiben?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 142,
+   "text": "Wer hat dich als Kind geprägt, auf schöne Weise?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 143,
+   "text": "Welche Tradition möchtest du an {kind} weitergeben?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 144,
+   "text": "Mit wem kannst du am besten schweigen?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 145,
+   "text": "Was hat dir heute jemand Gutes getan?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 146,
+   "text": "Wen möchtest du diese Woche anrufen?",
+   "kategorie": "menschen",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 147,
+   "text": "Welche Begegnung heute war unerwartet schön?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 148,
+   "text": "Wem hast du heute vertraut?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 149,
+   "text": "Was esst ihr drei am liebsten zusammen?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 150,
+   "text": "Wer hat dir mal einen richtig guten Rat gegeben?",
+   "kategorie": "menschen",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 151,
+   "text": "Was möchtest du jemandem heute noch sagen?",
+   "kategorie": "menschen",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 152,
+   "text": "Wofür bist du heute deinem Körper dankbar?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 153,
+   "text": "Welche Kleinigkeit in deinem Zuhause magst du besonders?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 154,
+   "text": "Was ist heute leichter gegangen, als du dachtest?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 155,
+   "text": "Wofür bist du gerade dankbar, ohne lange zu überlegen?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 156,
+   "text": "Was an {kind} macht dich gerade besonders stolz?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 157,
+   "text": "Welcher Gegenstand begleitet dich schon lange?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 158,
+   "text": "Was an deinem Alltag magst du eigentlich ganz gern?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 159,
+   "text": "Wofür bist du dir selbst heute dankbar?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 160,
+   "text": "Was an deiner Wohnung macht dich froh?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 161,
+   "text": "Welche Fähigkeit von dir ist dir heute nützlich gewesen?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 162,
+   "text": "Was funktioniert in deinem Leben gerade gut?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 163,
+   "text": "Welche Jahreszeit magst du am liebsten, und warum?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 164,
+   "text": "Was an deinem Wohnort magst du?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 165,
+   "text": "Wofür bist du heute Morgen dankbar?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 166,
+   "text": "Was hat dir heute Sicherheit gegeben?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 167,
+   "text": "Welche Erinnerung an {kind}s erste Jahre trägst du gern mit dir?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 168,
+   "text": "Was ist heute gut ausgegangen?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 169,
+   "text": "Welche Gewohnheit tut dir gut?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 170,
+   "text": "Welcher Teil deines Tages war heute ein Geschenk?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 171,
+   "text": "Was nimmst du oft als selbstverständlich, obwohl es schön ist?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 172,
+   "text": "Welches Essen bist du froh, kochen zu können?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 173,
+   "text": "Welches Kleidungsstück trägst du besonders gern?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 174,
+   "text": "Was hast du heute bekommen, ohne darum zu bitten?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 175,
+   "text": "Was ist an diesem Moment gerade gut?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 176,
+   "text": "Wofür bist du deinen Händen dankbar?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 177,
+   "text": "Welches Talent hast du, über das du dich freust?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 178,
+   "text": "Welcher Ort war heute gut zu dir?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 179,
+   "text": "Welche Entscheidung von früher bist du froh, getroffen zu haben?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 180,
+   "text": "Was an dir mögen andere besonders?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 181,
+   "text": "Was hast du heute dazugelernt?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 182,
+   "text": "Welcher Weg, den du oft gehst, ist eigentlich schön?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 183,
+   "text": "Wofür bist du deinen Augen heute dankbar?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 184,
+   "text": "Was in deinem Kühlschrank freut dich gerade?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 185,
+   "text": "Welche Kleinigkeit hat dir heute Zeit gespart?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 186,
+   "text": "Was ist heute nicht passiert, worüber du froh bist?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 187,
+   "text": "Was an deinem Bett liebst du?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 188,
+   "text": "Welches selbstgemalte Bild oder Geschenk von {kind} hebst du auf?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 189,
+   "text": "Was an deiner Arbeit magst du?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 190,
+   "text": "Wofür bist du diese Woche dankbar?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 191,
+   "text": "Welcher Mensch, welcher Ort und welcher Moment haben dir heute gutgetan?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 192,
+   "text": "Welche App, welches Gerät oder Ding erleichtert dir das Leben?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 193,
+   "text": "Was hat dich heute zum Durchatmen gebracht?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 194,
+   "text": "Wofür bist du deiner Vergangenheit dankbar?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 195,
+   "text": "Welcher Geschmack von heute war ein kleines Geschenk?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 196,
+   "text": "Was macht dein Zuhause zu deinem Zuhause?",
+   "kategorie": "dankbarkeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 197,
+   "text": "Was hast du heute geschafft, auch wenn es klein war?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 198,
+   "text": "Worauf bist du in diesem Jahr stolz?",
+   "kategorie": "rueckblick",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 199,
+   "text": "Was hat dich in letzter Zeit überrascht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 200,
+   "text": "Was war heute anders als sonst?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 201,
+   "text": "Welcher Moment heute hat dich warm gemacht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 202,
+   "text": "In drei Worten: Wie war dein Tag?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 203,
+   "text": "Was hast du heute gut gemacht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 204,
+   "text": "Was hat dich heute gestärkt?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 205,
+   "text": "Was hat heute Spaß gemacht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 206,
+   "text": "Was würdest du vom heutigen Tag behalten wollen?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 207,
+   "text": "Was hast du heute losgelassen?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 208,
+   "text": "Was war heute überraschend unkompliziert?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 209,
+   "text": "Wie warst du heute freundlich zu dir?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 210,
+   "text": "Worüber hast du heute nachgedacht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 211,
+   "text": "Was war heute ein kleiner Erfolg?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 212,
+   "text": "Welche Aufgabe hast du heute endlich erledigt?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 213,
+   "text": "Was hat dich heute ruhig bleiben lassen?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 214,
+   "text": "Welche Überschrift hätte dein Tag heute?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 215,
+   "text": "Was war diese Woche dein Highlight?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 216,
+   "text": "Was hast du diesen Monat Neues ausprobiert?",
+   "kategorie": "rueckblick",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 217,
+   "text": "Was ist heute besser gelaufen als gestern?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 218,
+   "text": "Was war heute mutig von dir?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 219,
+   "text": "Was hat dich heute zufrieden gemacht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 220,
+   "text": "Wann warst du heute geduldig?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 221,
+   "text": "Was hast du heute für jemand anderen getan?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 222,
+   "text": "Was war heute die beste Entscheidung?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 223,
+   "text": "Was hat dich heute zum Nachdenken gebracht, auf gute Weise?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 224,
+   "text": "Was hat dir heute gezeigt, dass du stark bist?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 225,
+   "text": "Was würdest du heute einer Freundin erzählen?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 226,
+   "text": "Welcher Moment des Tages hatte das schönste Licht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 227,
+   "text": "Was hast du heute zum ersten Mal gemacht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 228,
+   "text": "Was war heute dein Lieblingsgespräch?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 229,
+   "text": "Was hast du heute über dich herausgefunden?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 230,
+   "text": "Was hat dich heute fröhlich gestimmt?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 231,
+   "text": "Worauf hast du heute verzichtet und es war okay?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 232,
+   "text": "Wer oder was hat dich heute aufgemuntert?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 233,
+   "text": "Welche Erinnerung aus dem letzten Urlaub kommt dir gerade?",
+   "kategorie": "rueckblick",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 234,
+   "text": "Was war ein schöner Tag im letzten Monat?",
+   "kategorie": "rueckblick",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 235,
+   "text": "Was hat sich in diesem Jahr zum Guten verändert?",
+   "kategorie": "rueckblick",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 236,
+   "text": "Was war heute dein Lieblingsmoment mit dir allein?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 237,
+   "text": "Wofür hast du dir heute Zeit genommen?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 238,
+   "text": "Was hast du heute richtig gut hinbekommen?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 239,
+   "text": "Was war heute erstaunlich normal und trotzdem schön?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 240,
+   "text": "Was hättest du heute gern noch länger gemacht?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 241,
+   "text": "Wann hast du heute gestrahlt?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 242,
+   "text": "Was war das Beste am heutigen Nachmittag?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 243,
+   "text": "Wofür hast du dich heute gelobt?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 244,
+   "text": "Was ist dir heute leicht von der Hand gegangen?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 245,
+   "text": "Was war heute ein guter Anfang?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 246,
+   "text": "Was hat sich heute gelohnt?",
+   "kategorie": "rueckblick",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 247,
+   "text": "Worauf freust du dich in dieser Woche?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 248,
+   "text": "Was möchtest du morgen ein bisschen anders machen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 249,
+   "text": "Welchen Ort möchtest du unbedingt noch sehen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 250,
+   "text": "Worauf freust du dich heute?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 251,
+   "text": "Was soll heute leicht sein?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 252,
+   "text": "Was nimmst du dir heute Schönes vor?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 253,
+   "text": "Wie möchtest du dich heute fühlen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 254,
+   "text": "Was ist heute dein kleines Ziel?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 255,
+   "text": "Welchen Satz nimmst du heute mit in den Tag?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 256,
+   "text": "Worauf freust du dich am Wochenende?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 257,
+   "text": "Was möchtest du in diesem Jahr noch erleben?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 258,
+   "text": "Was möchtest du gern mal lernen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 259,
+   "text": "Was steht auf deiner Wunschliste für den nächsten Urlaub?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 260,
+   "text": "Was möchtest du dir diesen Monat gönnen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 261,
+   "text": "Worauf freust du dich morgen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 262,
+   "text": "Was würde deinen Tag heute perfekt machen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 263,
+   "text": "Was möchtest du heute ausprobieren?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 264,
+   "text": "Womit möchtest du {kind} heute eine Freude machen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 265,
+   "text": "Was willst du heute nicht vergessen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 266,
+   "text": "Welches Abenteuer möchtest du mal erleben?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 267,
+   "text": "Welches Gericht möchtest du bald kochen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 268,
+   "text": "Was möchtest du nächste Woche für dich tun?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 269,
+   "text": "Welchen Ausflug möchtest du bald mit {kind} machen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 270,
+   "text": "Worauf freust du dich in diesem Monat?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 271,
+   "text": "Was soll in deinem nächsten Jahr mehr Platz haben?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 272,
+   "text": "Was ist ein kleiner Traum von dir?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 273,
+   "text": "Welche Gewohnheit möchtest du ausprobieren?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 274,
+   "text": "Was möchtest du heute Abend machen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 275,
+   "text": "Wie möchtest du heute mit dir umgehen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 276,
+   "text": "Was darf heute schön werden?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 277,
+   "text": "Welche Farbe ziehst du heute an, und warum?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 278,
+   "text": "Wofür willst du heute Energie haben?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 279,
+   "text": "Was möchtest du mal wieder machen, wie früher?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 280,
+   "text": "Welches Buch möchtest du {kind} als Nächstes vorlesen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 281,
+   "text": "Was soll man später über dieses Jahr sagen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 282,
+   "text": "Was möchtest du gern mal mit Robbi zusammen erleben?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 283,
+   "text": "Auf welches Fest freut sich {kind} gerade am meisten?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 284,
+   "text": "Welche Kleinigkeit kannst du heute für dich tun?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 285,
+   "text": "Was soll morgen früh als Erstes passieren?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 286,
+   "text": "Wovon möchtest du in Zukunft mehr?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 287,
+   "text": "Wovon möchtest du in Zukunft weniger?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 288,
+   "text": "Welche Reise träumst du schon lange?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 289,
+   "text": "Was nimmst du dir für den Sonntag vor?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 290,
+   "text": "Was würde dich diese Woche stolz machen?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 291,
+   "text": "Welcher Plan macht dir gerade Vorfreude?",
+   "kategorie": "nach_vorn",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 292,
+   "text": "Wenn heute eine Farbe wäre, welche wäre es?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 293,
+   "text": "Was würdest du deinem jüngeren Ich heute sagen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 294,
+   "text": "Wenn dein Tag ein Wetter wäre, welches wäre es?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 295,
+   "text": "Wenn du heute ein Tier wärst, welches?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 296,
+   "text": "Wenn dein Tag ein Lied wäre, welches?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 297,
+   "text": "Welches Wort beschreibt dich heute?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 298,
+   "text": "Wenn du heute irgendwo frühstücken könntest, wo?",
+   "kategorie": "verspielt",
+   "tageszeit": "morgens",
+   "jahreszeit": null
+  },
+  {
+   "id": 299,
+   "text": "Welche Superkraft hättest du heute gern gehabt?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 300,
+   "text": "Wenn dein Tag ein Gericht wäre, welches?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 301,
+   "text": "Welches Emoji passt heute zu dir?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 302,
+   "text": "Wenn du heute einen Film über dich drehen würdest, wie hieße er?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 303,
+   "text": "Was würdest du mit einer geschenkten freien Stunde machen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 304,
+   "text": "Welches Kinderspiel von früher möchtest du {kind} zeigen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 305,
+   "text": "Was war als Kind dein Lieblingsessen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 306,
+   "text": "Wenn du ein Café eröffnen würdest, wie hieße es?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 307,
+   "text": "Welche Blume wärst du heute?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 308,
+   "text": "Wenn du einen Tag lang woanders leben könntest, wo?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 309,
+   "text": "Welcher Duft wärst du heute?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 310,
+   "text": "Was steht auf deiner persönlichen Glücksliste ganz oben?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 311,
+   "text": "Welche drei Dinge würdest du auf eine einsame Insel mitnehmen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 312,
+   "text": "Was würdest du malen, wenn du jetzt einen Pinsel hättest?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 313,
+   "text": "Wenn heute eine Jahreszeit wäre, welche?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 314,
+   "text": "Was ist dein liebstes Wort?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 315,
+   "text": "Wenn du heute einen Brief an dich selbst schreiben würdest, wie finge er an?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 316,
+   "text": "Welches Wort von {kind} bringt dich immer zum Kichern?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 317,
+   "text": "Was ist dein liebster Moment am Tag?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 318,
+   "text": "Wenn dein Tag eine Tasse Tee wäre, welche Sorte?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 319,
+   "text": "Welche Kleinigkeit macht dich zu dir?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 320,
+   "text": "Wo wärst du jetzt am liebsten?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 321,
+   "text": "Wenn du heute ein Buchkapitel wärst, wie hieße es?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 322,
+   "text": "Was hast du als Kind werden wollen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 323,
+   "text": "Welche Farbe hat deine Laune gerade?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 324,
+   "text": "Was wäre dein perfekter Sonntag?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 325,
+   "text": "Welches Lied würdest du jetzt am liebsten laut singen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 326,
+   "text": "Wenn dein Tag ein Ort wäre, welcher?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 327,
+   "text": "Was ist dein liebstes Geräusch auf der Welt?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 328,
+   "text": "Was macht dich einzigartig?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 329,
+   "text": "Wenn du jetzt in eine Bäckerei gehst, was nimmst du?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 330,
+   "text": "Welches Bild hängt in deinem Kopf von heute?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 331,
+   "text": "Welche Kindheitserinnerung von dir erinnert dich an {kind}?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 332,
+   "text": "Welches Spiel würdest du jetzt gern spielen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 333,
+   "text": "Wenn du heute einen Wunsch frei hättest, welchen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 334,
+   "text": "Wie würde dein Traumgarten aussehen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 335,
+   "text": "Welcher Gegenstand würde dein Leben gut beschreiben?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 336,
+   "text": "Welches Wort möchtest du öfter benutzen?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 337,
+   "text": "Welchen Namen würdest du deinem heutigen Gefühl geben?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 338,
+   "text": "Welche Form hätte dein Tag heute: rund, eckig, wellig?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 339,
+   "text": "Welcher Satz passt heute auf ein Kissen?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 340,
+   "text": "Was wäre dein Lied für eine lange Autofahrt?",
+   "kategorie": "verspielt",
+   "tageszeit": "jederzeit",
+   "jahreszeit": null
+  },
+  {
+   "id": 341,
+   "text": "Was würdest du heute in ein Glas voller schöner Momente stecken?",
+   "kategorie": "verspielt",
+   "tageszeit": "abends",
+   "jahreszeit": null
+  },
+  {
+   "id": 342,
+   "text": "Was magst du am Frühling am meisten?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "fruehling"
+  },
+  {
+   "id": 343,
+   "text": "Welche Blume hast du diesen Frühling schon gesehen?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "fruehling"
+  },
+  {
+   "id": 344,
+   "text": "Was riecht für dich nach Frühling?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "fruehling"
+  },
+  {
+   "id": 345,
+   "text": "Worauf freust du dich, wenn es wieder länger hell ist?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "fruehling"
+  },
+  {
+   "id": 346,
+   "text": "Was möchtest du in diesem Frühling draußen machen?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "fruehling"
+  },
+  {
+   "id": 347,
+   "text": "Was gehört für dich zu einem perfekten Frühlingstag?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "fruehling"
+  },
+  {
+   "id": 348,
+   "text": "Was magst du am Sommer am meisten?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "sommer"
+  },
+  {
+   "id": 349,
+   "text": "Welche Sommererinnerung macht dich glücklich?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "sommer"
+  },
+  {
+   "id": 350,
+   "text": "Was ist dein liebstes Sommeressen?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "sommer"
+  },
+  {
+   "id": 351,
+   "text": "Wo verbringst du am liebsten einen warmen Abend?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "abends",
+   "jahreszeit": "sommer"
+  },
+  {
+   "id": 352,
+   "text": "Welches Eis isst du am liebsten?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "sommer"
+  },
+  {
+   "id": 353,
+   "text": "Was gehört für dich zu einem perfekten Sommertag?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "sommer"
+  },
+  {
+   "id": 354,
+   "text": "Was magst du am Herbst am meisten?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "herbst"
+  },
+  {
+   "id": 355,
+   "text": "Welche Farbe hat dein Herbst?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "herbst"
+  },
+  {
+   "id": 356,
+   "text": "Was macht einen Herbstabend gemütlich?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "abends",
+   "jahreszeit": "herbst"
+  },
+  {
+   "id": 357,
+   "text": "Was ist dein liebstes Herbstessen?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "herbst"
+  },
+  {
+   "id": 358,
+   "text": "Welches Geräusch gehört für dich zum Herbst?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "herbst"
+  },
+  {
+   "id": 359,
+   "text": "Was gehört für dich zu einem perfekten Herbstspaziergang?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "herbst"
+  },
+  {
+   "id": 360,
+   "text": "Was magst du am Winter am meisten?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "winter"
+  },
+  {
+   "id": 361,
+   "text": "Was macht einen Winterabend für dich gemütlich?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "abends",
+   "jahreszeit": "winter"
+  },
+  {
+   "id": 362,
+   "text": "Welche Wintererinnerung wärmt dich?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "winter"
+  },
+  {
+   "id": 363,
+   "text": "Welches Getränk gehört für dich zum Winter?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "winter"
+  },
+  {
+   "id": 364,
+   "text": "Was ist für dich das Schönste an der Adventszeit?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "winter"
+  },
+  {
+   "id": 365,
+   "text": "Welches Licht magst du im Winter am liebsten?",
+   "kategorie": "jahreszeit",
+   "tageszeit": "jederzeit",
+   "jahreszeit": "winter"
+  }
+ ]
+}

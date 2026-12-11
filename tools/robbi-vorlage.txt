@@ -1,0 +1,22 @@
+# Robbis Botschaften, Klartext. NICHT ins Repository legen.
+# Wird mit tools/nachrichten-verschluesseln.mjs verschlüsselt. Mausis Sprüche kommen aus mausi-nachrichten.json.
+# Zeilen mit # werden ignoriert. Zeilenumbruch in einer Botschaft: \n
+
+[Zufällig]
+# Eine Botschaft pro Zeile. Die App zeigt an etwa 3 Tagen pro Woche eine, gemischt mit Mausi, ohne Wiederholung, bis alle dran waren.
+[Platzhalter: Ich bin so stolz auf dich und wie gut du auf dich achtest.]
+[Platzhalter: Zweite Botschaft]
+[Platzhalter: Dritte Botschaft]
+
+[Besondere Tage]
+# Datum | Botschaft. Ohne Jahr = jedes Jahr. Mit Jahr = nur einmal.
+# 14.02. | [Platzhalter: Valentinstag]
+# 24.12. | [Platzhalter: Weihnachten]
+# 01.06.2027 | [Platzhalter: nur an diesem einen Tag]
+
+[Meilensteine]
+# „N Tage“ = N Tage in Folge. „N Einträge“ = so viele Einträge insgesamt. „N Jahr“ = Jahrestag seit dem ersten Öffnen.
+# 7 Tage | [Platzhalter: eine Woche am Stück]
+# 30 Tage | [Platzhalter]
+# 100 Einträge | [Platzhalter]
+# 1 Jahr | [Platzhalter: ein Jahr „Für mich“]

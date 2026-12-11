@@ -1,0 +1,23 @@
+{
+  "name": "Für mich",
+  "short_name": "Für mich",
+  "description": "Ein ruhiger Ort für dich: Stimmung, Atmen, Tagebuch.",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF3EA",
+  "theme_color": "#FBF3EA",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Stimmung festhalten", "short_name": "Stimmung", "url": "./?go=mood", "icons": [{ "src": "icons/sc-mood.png", "sizes": "192x192" }] },
+    { "name": "Atmen", "short_name": "Atmen", "url": "./?go=breath", "icons": [{ "src": "icons/sc-breath.png", "sizes": "192x192" }] },
+    { "name": "Tagebuch schreiben", "short_name": "Tagebuch", "url": "./?go=journal", "icons": [{ "src": "icons/sc-journal.png", "sizes": "192x192" }] }
+  ]
+}
