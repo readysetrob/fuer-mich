@@ -1,5 +1,5 @@
 // Service Worker: hält die App offline verfügbar.
-const VERSION = 'fuer-mich-v2';
+const VERSION = 'fuer-mich-v3';
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'db.js', 'data/impulsfragen.json', 'manifest.webmanifest',
   'fonts/Fraunces-normal.woff2', 'fonts/Fraunces-italic.woff2', 'fonts/Nunito-normal.woff2',
@@ -7,7 +7,7 @@ const FILES = [
   'icons/sc-mood.png', 'icons/sc-breath.png', 'icons/sc-journal.png'
 ];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== VERSION).map((k) => caches.delete(k)))).then(() => self.clients.claim()));

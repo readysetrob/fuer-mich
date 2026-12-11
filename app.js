@@ -1,7 +1,7 @@
 /* Für mich – App-Logik. Alle Daten bleiben in IndexedDB auf dem Gerät. */
 (() => {
 'use strict';
-const APP_VERSION = '1.0.1';
+const APP_VERSION = '1.0.2';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -979,7 +979,12 @@ async function start() {
   if (wantRobbi) robbiSheet();
   window.addEventListener('hashchange', () => { if (/einrichten/i.test(location.hash)) { history.replaceState(history.state, '', location.pathname); robbiSheet(); } });
   setInterval(() => { const t = todOf(); if (t !== S.tod && S.screen !== 'breath') render(); }, 60000);
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator) {
+    // Neue Version übernehmen: Sobald ein neuer Service Worker die Kontrolle hat, einmal neu laden.
+    const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded && !S.ui.b.run) { reloaded = true; location.reload(); } });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => r.update()).catch(() => {});
+  }
 }
 start();
 })();
