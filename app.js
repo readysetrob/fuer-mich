@@ -1,7 +1,7 @@
 /* Für mich – App-Logik. Alle Daten bleiben in IndexedDB auf dem Gerät. */
 (() => {
 'use strict';
-const APP_VERSION = '1.0.3';
+const APP_VERSION = '1.1.0';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -28,7 +28,7 @@ const PAL = {
 const S = {
   screen: 'home', tod: 'morgen',
   moods: [], journal: {}, breaths: [], kv: {},
-  ui: { mood: 0, feel: [], fac: [], note: '', draft: '', j: null, b: { run: false, t: 0, done: false }, calY: 0, calM: 0, sel: null, year: null }
+  ui: { forDate: null, mood: 0, feel: [], fac: [], note: '', draft: '', j: null, b: { run: false, t: 0, done: false }, calY: 0, calM: 0, sel: null, year: null }
 };
 const kv = (k, d) => (S.kv[k] !== undefined ? S.kv[k] : d);
 async function setKV(k, v) { S.kv[k] = v; await DB.setKV(k, v); }
@@ -233,8 +233,10 @@ function nextPrompt(k) {
 }
 
 // ---------- Navigation ----------
-function go(screen, push = true) {
+// date: vergangener Tag zum Nachtragen (nur für Stimmung und Tagebuch), sonst heute.
+function go(screen, push = true, date = null) {
   if (S.screen === 'breath' && screen !== 'breath') stopBreath(false);
+  if (screen === 'mood' || screen === 'journal') S.ui.forDate = date && date < dkey() ? date : null;
   if (screen === 'mood' && S.screen !== 'mood') { S.ui.feel = []; S.ui.fac = []; S.ui.note = ''; S.ui.draft = ''; }
   if (screen === 'journal') openJournal();
   if (screen === 'cal' && !S.ui.sel) { const d = new Date(); S.ui.calY = d.getFullYear(); S.ui.calM = d.getMonth(); S.ui.sel = dkey(); }
@@ -353,7 +355,7 @@ function backupDue() {
 function mood() {
   const u = S.ui, custom = kv('custom', []);
   const words = FEELINGS.concat(custom.filter((c) => !FEELINGS.includes(c)));
-  return `<div class="row" style="gap:8px"><button class="back" data-act="back" aria-label="Zurück">${ICON.back}</button><h1 class="fm" style="font-size:26px;font-weight:400">Wie fühlst du dich?</h1></div>
+  return `<div class="row" style="gap:8px"><button class="back" data-act="back" aria-label="Zurück">${ICON.back}</button>${u.forDate ? `<div><div class="kicker">Nachtrag · ${esc(dayLong(u.forDate))}</div><h1 class="fm" style="font-size:26px;font-weight:400">Wie hast du dich gefühlt?</h1></div>` : '<h1 class="fm" style="font-size:26px;font-weight:400">Wie fühlst du dich?</h1>'}</div>
   <div class="moodrow">${MOODS.map((m, i) => { const sel = u.mood === i + 1; const sc = u.mood === 0 ? 1 : sel ? 1.18 : 0.82; return `<button class="moodbtn" style="width:64px;gap:6px" data-act="pickMood" data-v="${i + 1}" aria-pressed="${sel}">${blob(60, 24, m[1], 0.88, `style="transform:scale(${sc})"`)}<span>${m[0]}</span></button>`; }).join('')}</div>
   <div><h2 class="lbl">Genauer beschrieben <span>(optional)</span></h2>
     <div class="chips">${words.map((f) => `<button class="chip" data-act="feel" data-v="${esc(f)}" aria-pressed="${u.feel.includes(f)}">${esc(f)}</button>`).join('')}</div>
@@ -368,15 +370,23 @@ function mood() {
 }
 async function saveMood() {
   const u = S.ui; if (!u.mood) { toast('Tipp erst auf eine Stimmung'); return; }
-  const before = streak(); const now = Date.now();
-  const rec = { id: uid(), ts: now, updated: now, date: dkey(), mood: u.mood, feel: u.feel.slice(), fac: u.fac.slice(), note: u.note.trim() };
-  await DB.put('moods', rec); S.moods.push(rec);
-  u.mood = 0; u.feel = []; u.fac = []; u.note = '';
+  const before = streak(); const now = Date.now(), late = u.forDate && u.forDate < dkey() ? u.forDate : null;
+  // Nachtrag: keine echte Uhrzeit, ts = Mittag des Tages (hält die Sortierung), late markiert es.
+  const rec = { id: uid(), ts: late ? dparse(late).getTime() + 12 * 3600000 : now, updated: now, date: late || dkey(), mood: u.mood, feel: u.feel.slice(), fac: u.fac.slice(), note: u.note.trim() };
+  if (late) rec.late = true;
+  await DB.put('moods', rec); S.moods.push(rec); S.moods.sort((a, b) => a.ts - b.ts);
+  u.mood = 0; u.feel = []; u.fac = []; u.note = ''; u.forDate = null;
   askPersist();
   const after = streak();
   toast(after > before ? `Gespeichert · Tag ${after} deiner Serie` : 'Gespeichert');
   await checkMilestones();
-  history.replaceState({ screen: 'home' }, '', location.pathname); S.screen = 'home'; render();
+  backTo(late);
+}
+// Nach dem Speichern: Nachtrag zurück in den Verlauf zu diesem Tag, sonst zur Startseite.
+function backTo(late) {
+  if (late) { const d = dparse(late); S.ui.calY = d.getFullYear(); S.ui.calM = d.getMonth(); S.ui.sel = late; }
+  const sc = late ? 'cal' : 'home';
+  history.replaceState({ screen: sc }, '', location.pathname); S.screen = sc; render(); $('#main').scrollTop = 0;
 }
 
 // ---------- Atmen ----------
@@ -473,7 +483,7 @@ async function finishBreath() {
 
 // ---------- Tagebuch ----------
 function openJournal() {
-  const k = dkey(), j = S.journal[k];
+  const k = S.ui.forDate || dkey(), j = S.journal[k];
   if (S.ui.j && S.ui.j.date === k) return;
   if (S.ui.j && S.ui.j.photoUrl) URL.revokeObjectURL(S.ui.j.photoUrl);
   S.ui.j = { date: k, off: 0, free: j ? !!j.free : false, prompt: j ? j.prompt : null, text: j ? j.text || '' : '', three: j ? (j.three || ['', '', '']).slice() : ['', '', ''], hasPhoto: j ? !!j.hasPhoto : false, photoBlob: null, photoUrl: '', photoChanged: false };
@@ -481,9 +491,11 @@ function openJournal() {
 }
 function journal() {
   const j = S.ui.j || (openJournal(), S.ui.j);
+  const late = j.date < dkey();
+  if (late && !j.free && !j.prompt) j.prompt = pickPrompt().f.text; // Frage für den Nachtrag, ohne die Tagesfrage zu ändern
   const prompt = j.free ? 'Was liegt dir gerade auf dem Herzen?' : (j.prompt || promptFor(j.date));
   const ph = ['Der erste Kaffee in Ruhe', 'Eine liebe Nachricht', 'Sonnenlicht am Nachmittag'];
-  return `<h1 class="fm h1">Tagebuch</h1>
+  return `${late ? `<div class="row" style="gap:8px"><button class="back" data-act="back" aria-label="Zurück">${ICON.back}</button><div><div class="kicker">Nachtrag · ${esc(dayLong(j.date))}</div><h1 class="fm h1">Tagebuch</h1></div></div>` : '<h1 class="fm h1">Tagebuch</h1>'}
   <div class="card"><div class="kicker" style="letter-spacing:.06em">${j.free ? 'Frei schreiben' : 'Impuls des Tages'}</div>
     <div class="fm" style="font-size:21px;line-height:1.3;margin:6px 0 12px">${esc(prompt)}</div>
     <div class="row" style="gap:8px"><button class="pill" data-act="nextPrompt">Andere Frage</button>${j.free ? '' : '<button class="pill" data-act="freeWrite">Frei schreiben</button>'}</div></div>
@@ -517,7 +529,9 @@ async function saveJournal() {
   const after = streak();
   toast(after > before ? `Gespeichert · Tag ${after} deiner Serie` : 'Eintrag gespeichert');
   await checkMilestones();
-  history.replaceState({ screen: 'home' }, '', location.pathname); S.screen = 'home'; render();
+  const late = j.date < dkey() ? j.date : null;
+  if (late) S.ui.j = null;
+  backTo(late);
 }
 
 // ---------- Verlauf ----------
@@ -544,13 +558,18 @@ function cal() {
   return h;
 }
 function dayLabel(k) { const d = dparse(k); return d.getDate() + '. ' + MONTHS[d.getMonth()]; }
+function dayLong(k) { return dparse(k).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }); }
+function lateButtons(k) {
+  if (!k || k >= dkey()) return '';
+  return `<div class="row" style="gap:8px;flex-wrap:wrap"><button class="pill" data-act="lateMood" data-v="${k}">Stimmung nachtragen</button><button class="pill" data-act="lateJournal" data-v="${k}">${journalHas(S.journal[k]) ? 'Tagebuch ergänzen' : 'Tagebuch nachtragen'}</button></div>`;
+}
 function dayDetail(k) {
   if (!k) return '';
   const ms = moodsOn(k), j = S.journal[k], bs = S.breaths.filter((b) => b.date === k);
-  if (!ms.length && !journalHas(j) && !bs.length) return k > dkey() ? '' : `<div class="card"><h2 class="fm h2">${k === dkey() ? 'Heute' : dayLabel(k)}</h2><p class="sub" style="font-size:14px;margin-top:6px">Für diesen Tag gibt es keinen Eintrag.</p></div>`;
+  if (!ms.length && !journalHas(j) && !bs.length) return k > dkey() ? '' : `<div class="card"><h2 class="fm h2">${k === dkey() ? 'Heute' : dayLabel(k)}</h2><p class="sub" style="font-size:14px;margin:6px 0 12px">Für diesen Tag gibt es keinen Eintrag.</p>${lateButtons(k)}</div>`;
   let h = `<div class="card" style="display:flex;flex-direction:column;gap:12px"><h2 class="fm h2">${k === dkey() ? 'Heute' : dayLabel(k)}</h2>`;
   ms.forEach((m) => {
-    const t = new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+    const t = m.late ? 'nachgetragen' : new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
     h += `<div class="row" style="align-items:flex-start">${blob(34, 13, MOODS[m.mood - 1][1])}<div style="flex:1;font-size:14px;line-height:1.45"><b>${MOODS[m.mood - 1][0]}</b> <span class="sub">· ${t}</span>
       ${(m.feel || []).length ? `<div class="sub">${m.feel.map(esc).join(' · ')}</div>` : ''}${(m.fac || []).length ? `<div class="sub">Einfluss: ${m.fac.map(esc).join(', ')}</div>` : ''}${m.note ? `<div style="margin-top:2px">${esc(m.note)}</div>` : ''}</div></div>`;
   });
@@ -559,7 +578,7 @@ function dayDetail(k) {
       ${thingsOf(k).length ? `<div style="margin-top:6px"><b>Schöne Dinge:</b> ${thingsOf(k).map(esc).join(' · ')}</div>` : ''}</div>${j.hasPhoto ? '<img class="thumb" id="dayphoto" alt="Foto des Tages">' : ''}`;
   }
   if (bs.length) h += `<div class="sub" style="font-size:13px">${bs.length === 1 ? 'Einmal' : bs.length + '-mal'} geatmet (${bs.map((b) => GOALS.find((g) => g[0] === b.goal)[1] + ', ' + b.dur + ' Min').join(' · ')})</div>`;
-  return h + '</div>';
+  return h + lateButtons(k) + '</div>';
 }
 let dayPhotoUrl = '';
 function loadDayPhoto() {
@@ -752,7 +771,7 @@ async function exportClaude() {
     const d = dparse(k);
     L.push('### ' + d.toLocaleDateString('de-DE', { weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }));
     moodsOn(k).forEach((m) => {
-      const t = new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+      const t = m.late ? 'nachgetragen' : new Date(m.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
       let s = `- ${t} Stimmung: ${MOODS[m.mood - 1][0]} (${m.mood}/5)`;
       if ((m.feel || []).length) s += ` · Gefühle: ${m.feel.join(', ')}`;
       if ((m.fac || []).length) s += ` · Einfluss: ${m.fac.join(', ')}`;
@@ -915,11 +934,13 @@ document.addEventListener('click', async (e) => {
     case 'guide': { const c = bset(); c.gd = Object.assign({}, c.gd, { [v]: !c.gd[v] }); await setKV('breath', c); if (v === 'Ton' && u.b.run) { if (c.gd.Ton) { waveStart(); const p = phase(c.goal, u.b.t); wave(p.name, p.left); } else waveStop(); } a.setAttribute('aria-pressed', !!c.gd[v]); if (u.b.run) paintBreath(); break; }
     case 'toggleRun': if (u.b.run) stopBreath(); else startBreath(); break;
     case 'afterBreath': u.mood = 0; go('mood'); break;
-    case 'nextPrompt': u.j.free = false; u.j.prompt = null; nextPrompt(u.j.date); render(); break;
+    case 'nextPrompt': if (u.j.date < dkey()) { u.j.free = false; u.j.prompt = pickPrompt().f.text; render(); break; } u.j.free = false; u.j.prompt = null; nextPrompt(u.j.date); render(); break;
     case 'freeWrite': u.j.free = true; render(); break;
     case 'removePhoto': if (u.j.photoUrl) URL.revokeObjectURL(u.j.photoUrl); u.j.photoUrl = ''; u.j.photoBlob = null; u.j.photoChanged = true; render(); break;
     case 'saveJournal': saveJournal(); break;
     case 'sel': u.sel = v; render(); break;
+    case 'lateMood': if (v < dkey()) { u.mood = 0; go('mood', true, v); } break;
+    case 'lateJournal': if (v < dkey()) go('journal', true, v); break;
     case 'month': { let m = u.calM + +v, y = u.calY; if (m < 0) { m = 11; y--; } if (m > 11) { m = 0; y++; } u.calM = m; u.calY = y; const k = y + '-' + pad2(m + 1) + '-01'; u.sel = dkey().slice(0, 7) === k.slice(0, 7) ? dkey() : k; render(); break; }
     case 'openYear': u.year = +a.dataset.y; go('year'); break;
     case 'saveYear': saveYearImage(); break;

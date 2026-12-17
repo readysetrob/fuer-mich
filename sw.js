@@ -1,5 +1,5 @@
 // Service Worker: hält die App offline verfügbar.
-const VERSION = 'fuer-mich-v4';
+const VERSION = 'fuer-mich-v5';
 const FILES = [
   './', 'index.html', 'app.css', 'app.js', 'db.js', 'data/impulsfragen.json', 'manifest.webmanifest',
   'fonts/Fraunces-normal.woff2', 'fonts/Fraunces-italic.woff2', 'fonts/Nunito-normal.woff2',
