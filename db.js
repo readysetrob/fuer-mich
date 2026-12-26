@@ -36,6 +36,15 @@ const DB = (() => {
     put: (store, val) => tx(store, 'readwrite', (s) => s.put(val)),
     del: (store, key) => tx(store, 'readwrite', (s) => s.delete(key)),
     clear: (store) => tx(store, 'readwrite', (s) => s.clear()),
+    // Schreibt in mehrere Speicher in einer einzigen Transaktion: ganz oder gar nicht.
+    putAll: async (stores) => {
+      const db = await open();
+      return new Promise((res, rej) => {
+        const t = db.transaction(Object.keys(stores), 'readwrite');
+        t.oncomplete = () => res(); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error);
+        try { Object.keys(stores).forEach((n) => stores[n].forEach((v) => t.objectStore(n).put(v))); } catch (e) { rej(e); t.abort(); }
+      });
+    },
     getKV: async (k, d) => { const r = await DB.get('kv', k); return r ? r.v : d; },
     setKV: (k, v) => DB.put('kv', { k, v })
   };
