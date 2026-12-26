@@ -1,7 +1,7 @@
 /* Für mich – App-Logik. Alle Daten bleiben in IndexedDB auf dem Gerät. */
 (() => {
 'use strict';
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const pad2 = (n) => String(n).padStart(2, '0');
@@ -505,8 +505,7 @@ function journal() {
     ${[0, 1, 2].map((i) => `<div class="row" style="gap:10px"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><g filter="url(#wcs)"><circle cx="14" cy="14" r="11" fill="${MOODS[i + 2][1]}" opacity="0.85"/></g><text x="14" y="18.5" text-anchor="middle" font-size="12" font-weight="700" fill="#3F3A4D">${i + 1}</text></svg>
       <label class="sr" for="three${i}">Schönes Ding ${i + 1}</label><input id="three${i}" class="inp" data-bind="j.three.${i}" value="${esc(j.three[i])}" placeholder="${ph[i]}" enterkeyhint="next"></div>`).join('')}</div></div>
   <div><h2 class="fm h2" style="margin-bottom:10px">Foto des Tages <span style="font-family:Nunito,sans-serif;font-size:13px" class="sub">(optional)</span></h2>
-    ${j.photoUrl ? `<div class="photo"><img id="jphoto" alt="Dein Foto des Tages"><button data-act="removePhoto" aria-label="Foto entfernen">×</button></div>` : `<label for="tagesfoto" class="drop">${ICON.cam} Foto machen oder auswählen</label>`}
-    <input id="tagesfoto" class="sr" type="file" accept="image/*" data-file="photo"></div>
+    ${j.photoUrl ? `<div class="photo"><img id="jphoto" alt="Dein Foto des Tages"><button data-act="removePhoto" aria-label="Foto entfernen">×</button></div>` : `<button class="drop" style="width:100%" data-act="pickPhoto">${ICON.cam} Foto machen oder auswählen</button>`}</div>
   <button class="primary" data-act="saveJournal">Speichern</button>`;
 }
 async function resizePhoto(file) {
@@ -707,8 +706,7 @@ function settings() {
     <div style="display:flex;flex-direction:column;gap:8px">
       <button class="primary" style="min-height:50px;font-size:15px" data-act="exportBackup">Backup exportieren</button>
       <button class="secondary" data-act="exportClaude">Zum Auswerten exportieren</button>
-      <label class="ghost" for="importfile" style="display:flex;align-items:center;justify-content:center;cursor:pointer">Backup wiederherstellen</label>
-      <input id="importfile" class="sr" type="file" accept=".json,application/json" data-file="import"></div>
+      <button class="ghost" data-act="pickImport">Backup wiederherstellen</button></div>
     <div class="small" style="margin-top:10px">Letztes Backup: ${lbText}<br>Erinnerung alle 2 Wochen, nur wenn es Neues gibt.<br>„Zum Auswerten“ erstellt eine lesbare Textdatei ohne Fotos, die du z. B. Claude geben kannst. Erst dann verlassen die Daten das Handy.</div></div>
   <div class="card" style="display:flex;flex-direction:column;gap:12px">
     <div class="row"><div style="flex:1"><div style="font-weight:700;font-size:15px">PIN-Sperre</div><div style="font-size:13px" class="sub">Fragt beim Öffnen nach einer PIN.</div></div>
@@ -742,27 +740,76 @@ async function exportBackup() {
   const ok = await shareOrDownload(blob, `fuer-mich-backup-${dkey()}.json`, 'Für mich – Backup');
   if (ok) { await setKV('lastBackup', Date.now()); await setKV('backupLater', 0); toast('Backup erstellt'); render(); }
 }
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+// Ergebnis bleibt stehen, bis es weggetippt wird. Ein Toast wäre nach der Rückkehr aus der Dateiauswahl leicht zu übersehen.
+function importResult(title, text) {
+  sheet(`<h2 class="fm h2">${title}</h2><p style="font-size:15px;line-height:1.5">${text}</p><button class="primary" data-act="closeSheet">Okay</button>`);
+}
+const NOTHING_CHANGED = 'Auf diesem Handy wurde nichts verändert.';
 async function importBackup(file) {
-  let data;
-  try { data = JSON.parse(await file.text()); } catch (e) { toast('Diese Datei kann ich nicht lesen'); return; }
-  if (!data || data.app !== 'Für mich' || !Array.isArray(data.moods)) { toast('Das ist kein Für-mich-Backup'); return; }
-  const when = new Date(data.exportiert).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' });
+  S.pendingImport = null;
+  let txt, data;
+  try { txt = await file.text(); } catch (e) { importResult('Datei nicht lesbar', `Das Handy konnte die Datei nicht öffnen. Speichere sie zuerst unter „Downloads“ und wähle sie dort aus. ${NOTHING_CHANGED}`); return; }
+  try { data = JSON.parse(txt); } catch (e) { data = null; }
+  if (!data || data.app !== 'Für mich' || !Array.isArray(data.moods)) { importResult('Das ist kein Backup', `Wähle die Datei, die mit „fuer-mich-backup“ beginnt. Die Datei „Zum Auswerten“ lässt sich nicht wiederherstellen. ${NOTHING_CHANGED}`); return; }
+  const d = new Date(data.exportiert);
+  const when = isNaN(d) ? '' : ` vom <b>${d.toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' })}</b>`;
   const n = data.moods.length + (data.journal || []).length + (data.breaths || []).length;
+  if (!n) { importResult('Das Backup ist leer', `Das Backup${when} enthält keine Einträge. ${NOTHING_CHANGED}`); return; }
+  const here = totalEntries();
   sheet(`<h2 class="fm h2">Backup wiederherstellen?</h2>
-    <p style="font-size:15px;line-height:1.5">Das Backup vom <b>${when}</b> hat ${n} Einträge. Es ersetzt alles, was gerade auf diesem Handy ist.</p>
+    <p style="font-size:15px;line-height:1.5">Das Backup${when} hat ${plural(n, 'Eintrag', 'Einträge')}. ${here ? `Was schon auf diesem Handy ist (${plural(here, 'Eintrag', 'Einträge')}), bleibt erhalten und wird mit dem Backup zusammengeführt.` : 'Auf diesem Handy sind noch keine Einträge.'}</p>
     <button class="primary" data-act="doImport">Ja, wiederherstellen</button><button class="ghost" data-act="closeSheet">Abbrechen</button>`);
   S.pendingImport = data;
 }
+// Führt das Backup mit den Einträgen auf dem Handy zusammen. Liefert nur, was neu gespeichert werden muss; gelöscht wird nichts.
+function mergeBackup(d) {
+  const stamp = (x) => x.updated || x.ts || 0;
+  const fresh = (mine, theirs) => { const by = new Map(mine.map((x) => [x.id, x])); return theirs.filter((x) => !by.has(x.id) || stamp(x) > stamp(by.get(x.id))); };
+  const journal = [], photoDays = new Set(); // photoDays: Tage, an denen das Foto aus dem Backup gilt
+  (d.journal || []).forEach((b) => {
+    const a = S.journal[b.date];
+    if (!journalHas(a)) { journal.push(b); photoDays.add(b.date); return; }
+    if (!journalHas(b)) return;
+    if (a.created === b.created) { if (b.updated > a.updated) { journal.push(b); photoDays.add(b.date); } return; } // derselbe Eintrag: neuere Fassung
+    // Am selben Tag auf zwei Geräten geschrieben: beides behalten.
+    const at = (a.text || '').trim(), bt = (b.text || '').trim();
+    const three = [...new Set([...(a.three || []), ...(b.three || [])].filter((x) => x && x.trim()))];
+    while (three.length < 3) three.push('');
+    if (!a.hasPhoto) photoDays.add(b.date);
+    journal.push(Object.assign({}, a, { prompt: at ? a.prompt : b.prompt, free: at ? a.free : b.free, text: !bt || at.includes(bt) ? at : [at, bt].filter(Boolean).join('\n\n'), three, hasPhoto: !!(a.hasPhoto || b.hasPhoto), updated: Math.max(a.updated || 0, b.updated || 0) }));
+  });
+  const k = Object.assign({}, d.kv);
+  if (kv('msgKey')) delete k.msgs; // schon eingerichtet: Nachrichten auf dem Handy sind aktueller
+  if (k.firstUse && kv('firstUse') < k.firstUse) delete k.firstUse;
+  if (k.custom) k.custom = [...new Set([...kv('custom', []), ...k.custom])];
+  const here = kv('msgState');
+  if (k.msgState && here) {
+    const seen = new Set();
+    const history = [...(k.msgState.history || []), ...(here.history || [])].filter((x) => { const id = x.date + '|' + x.text; if (seen.has(id)) return false; seen.add(id); return true; }).sort((x, y) => String(x.date).localeCompare(String(y.date)));
+    k.msgState = Object.assign({}, k.msgState, { history, done: [...new Set([...(k.msgState.done || []), ...(here.done || [])])], today: here.today, todayDate: here.todayDate });
+  }
+  k.lastBackup = kv('lastBackup', 0) || (totalEntries() ? 0 : Date.now()); // eigene Einträge gelten weiter als ungesichert
+  return { moods: fresh(S.moods, d.moods), breaths: fresh(S.breaths, d.breaths || []), journal, photoDays, kv: Object.keys(k).map((n) => ({ k: n, v: k[n] })) };
+}
 async function doImport() {
   const d = S.pendingImport; S.pendingImport = null; if (!d) return;
-  for (const s of ['moods', 'journal', 'breaths', 'photos']) await DB.clear(s);
-  for (const m of d.moods) await DB.put('moods', m);
-  for (const j of d.journal || []) await DB.put('journal', j);
-  for (const b of d.breaths || []) await DB.put('breaths', b);
-  for (const p of d.photos || []) { try { const b = await (await fetch(p.data)).blob(); await DB.put('photos', { date: p.date, blob: b }); } catch (e) {} }
-  for (const k of Object.keys(d.kv || {})) await DB.setKV(k, d.kv[k]);
-  await DB.setKV('lastBackup', Date.now());
-  await load(); S.ui.j = null; closeSheet(); toast('Backup wiederhergestellt'); go('home');
+  sheet('<h2 class="fm h2">Wird wiederhergestellt …</h2>');
+  let lost = 0;
+  try {
+    // Fotos zuerst umwandeln, dann alles in einem Schritt speichern: Geht etwas schief, bleibt alles wie vorher.
+    const m = mergeBackup(d), photos = [], own = new Set((await DB.all('photos')).map((p) => p.date));
+    for (const p of d.photos || []) {
+      if (own.has(p.date) && !m.photoDays.has(p.date)) continue;
+      try { photos.push({ date: p.date, blob: await (await fetch(p.data)).blob() }); } catch (e) { lost++; }
+    }
+    await DB.putAll({ moods: m.moods, journal: m.journal, breaths: m.breaths, photos, kv: m.kv });
+  } catch (e) {
+    console.warn('Wiederherstellen fehlgeschlagen', e);
+    importResult('Das hat nicht geklappt', `Das Backup konnte nicht übernommen werden. ${NOTHING_CHANGED}`); return;
+  }
+  await load(); S.ui.j = null; go('home');
+  importResult('Backup wiederhergestellt', `Auf diesem Handy sind jetzt: ${plural(S.moods.length, 'Stimmung', 'Stimmungen')}, ${plural(Object.keys(S.journal).length, 'Tagebucheintrag', 'Tagebucheinträge')} und ${plural(S.breaths.length, 'Atemübung', 'Atemübungen')}. Du findest alles im Verlauf.${lost ? ` ${plural(lost, 'Foto', 'Fotos')} ${lost === 1 ? 'ließ' : 'ließen'} sich nicht übernehmen.` : ''}`);
 }
 async function exportClaude() {
   const L = ['# Für mich – meine Einträge', '', 'Hinweis an Claude: Das sind meine persönlichen Stimmungs- und Tagebucheinträge. Bitte hilf mir, sie liebevoll und ohne Diagnosen auszuwerten.', '', 'Vorschläge, was ich fragen könnte:', '- Was tut mir erkennbar gut?', '- Wie hat sich meine Stimmung über die Monate entwickelt?', '- Welche schönen Dinge tauchen immer wieder auf?', '', 'Stimmungsskala: 1 Unwohl, 2 Bedrückt, 3 Okay, 4 Gut, 5 Prima.', '', '## Einträge', ''];
@@ -950,6 +997,8 @@ document.addEventListener('click', async (e) => {
     case 'backupLater': await setKV('backupLater', Date.now() + 3 * DAY); toast('Ich erinnere dich in 3 Tagen'); render(); break;
     case 'exportBackup': exportBackup(); break;
     case 'exportClaude': exportClaude(); break;
+    case 'pickImport': $('#importfile').click(); break;
+    case 'pickPhoto': $('#tagesfoto').click(); break;
     case 'doImport': doImport(); break;
     case 'closeSheet': closeSheet(); break;
     case 'togglePin': if (kv('pin')) { await setKV('pin', null); await setKV('bio', null); toast('PIN-Sperre ist aus'); render(); } else lockScreen('set1'); break;
